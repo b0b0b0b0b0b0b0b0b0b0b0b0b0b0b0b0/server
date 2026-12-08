@@ -5,21 +5,6 @@ import { isNewYearSeason, NEW_YEAR_FORCE } from './newYear'
 import { onFestiveChange } from './festive'
 import Garland from './Garland'
 
-const FLAKES = Array.from({ length: 42 }, (_, i) => {
-  const duration = 11 + (i % 10)
-  return {
-    left: ((i * 23) % 100) + (i % 7) * 0.3,
-    delay: -((i * 3.17) % duration),
-    duration,
-    size: 8 + (i % 12),
-    drift: 18 + (i * 13) % 50,
-    kind: i % 3,
-    sway: 5 + (i % 6),
-  }
-})
-
-const MARKS = ['❄', '❅', '❆']
-
 function driftPath(width, kind) {
   const h = 15
   const steps = Math.max(4, Math.round(width / 54))
@@ -144,28 +129,5 @@ export default function NewYearDecor({ hosts = 'main .ny-snow-host' }) {
     }
   }, [on, hosts])
 
-  return (
-    <>
-      <Garland />
-      {on ? (
-        <div className="newyear-layer" aria-hidden>
-          {FLAKES.map((flake, i) => (
-            <span
-              key={i}
-              className="newyear-flake"
-              style={{
-                left: `${flake.left}%`,
-                fontSize: `${flake.size}px`,
-                animationDelay: `${flake.delay}s`,
-                animationDuration: `${flake.duration}s, ${flake.sway}s`,
-                '--ny-drift': `${flake.drift}px`,
-              }}
-            >
-              {MARKS[flake.kind]}
-            </span>
-          ))}
-        </div>
-      ) : null}
-    </>
-  )
+  return <Garland />
 }

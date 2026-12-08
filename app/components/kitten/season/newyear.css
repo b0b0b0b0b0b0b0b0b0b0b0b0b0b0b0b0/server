@@ -4,54 +4,6 @@ html.ny-garland .site-header-inner {
   padding-top: 8px;
 }
 
-.newyear-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 24;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.newyear-flake {
-  position: absolute;
-  top: -8%;
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 0 8px rgba(180, 220, 255, 0.55);
-  line-height: 1;
-  animation-name: newyear-fall, newyear-sway;
-  animation-timing-function: linear, ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-html:not(.dark) .newyear-flake {
-  color: rgba(120, 170, 220, 0.72);
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
-}
-
-@keyframes newyear-fall {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0.85;
-  }
-  88% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate3d(var(--ny-drift), 115vh, 0);
-    opacity: 0;
-  }
-}
-
-@keyframes newyear-sway {
-  0%,
-  100% {
-    margin-left: 0;
-  }
-  50% {
-    margin-left: 14px;
-  }
-}
-
 .newyear-drift {
   position: absolute;
   left: 0;
