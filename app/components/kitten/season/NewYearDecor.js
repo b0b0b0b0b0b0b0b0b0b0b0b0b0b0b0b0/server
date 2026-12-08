@@ -50,7 +50,7 @@ function paint(el, kind) {
     detach(el)
     return
   }
-  const h = inside ? 20 : 16
+  const h = inside ? Math.max(20, Math.round(el.clientHeight)) : 16
   let svg = el.querySelector(':scope > .newyear-drift')
   if (!svg) {
     svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
@@ -65,6 +65,8 @@ function paint(el, kind) {
   svg.setAttribute('class', inside ? 'newyear-drift newyear-drift--in' : 'newyear-drift')
   svg.style.left = inside ? '' : `${rl}px`
   svg.style.width = inside ? '' : `${w}px`
+  svg.style.height = inside ? '100%' : ''
+  svg.setAttribute('preserveAspectRatio', inside ? 'xMinYMin meet' : 'xMidYMid meet')
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
   svg.querySelector('path').setAttribute('d', inside ? capPath(w, kind) : driftPath(w, kind))
 }
