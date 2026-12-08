@@ -82,7 +82,7 @@ export default async function RootLayout({ children }) {
             <SiteHeader />
             <PageTransition>{children}</PageTransition>
             <OiiaParty />
-            <NewYearDecor hosts="main .home-tool-card-link, main .tool-card, main .ny-snow-host" />
+            <NewYearDecor hosts="main .home-tool-card-surface, main .tool-card, main .ny-snow-host" />
             <div className="sf-peek">
               <PeekKitten />
             </div>
