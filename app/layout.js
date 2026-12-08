@@ -37,6 +37,9 @@ import { LOOK_BOOT_SCRIPT } from '@/lib/core/siteLook';
 import { I18nProvider } from '@/components/i18n/I18nProvider';
 import ConsoleWarning from '@/components/i18n/ConsoleWarning';
 import { getServerT } from '@/lib/i18n/server';
+import '@/app/components/kitten/season/newyear.css';
+import NewYearDecor from '@/app/components/kitten/season/NewYearDecor';
+import { NEW_YEAR_BOOT_SCRIPT } from '@/app/components/kitten/season/newYearBoot';
 
 const nunito = Nunito({
   subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
@@ -67,6 +70,7 @@ export default async function RootLayout({ children }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: LOOK_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: NEW_YEAR_BOOT_SCRIPT }} />
         <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
         <SiteJsonLd />
       </head>
@@ -78,6 +82,7 @@ export default async function RootLayout({ children }) {
             <SiteHeader />
             <PageTransition>{children}</PageTransition>
             <OiiaParty />
+            <NewYearDecor hosts="main .home-tool-card-link, main .tool-card, main .ny-snow-host" />
             <div className="sf-peek">
               <PeekKitten />
             </div>
